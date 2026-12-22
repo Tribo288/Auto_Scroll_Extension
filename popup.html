@@ -56,26 +56,19 @@
       font-size: 12px;
     }
 
-    /* Thanh trượt kiểu Neo-Brutalism */
-    input[type="range"] {
+    select {
       -webkit-appearance: none;
       appearance: none;
       width: 100%;
-      height: 12px;
+      height: 38px;
       background: #E0E0E0;
       border: 2px solid #000000;
       outline: none;
-    }
-
-    input[type="range"]::-webkit-slider-thumb {
-      -webkit-appearance: none;
-      appearance: none;
-      width: 22px;
-      height: 22px;
-      background: #FF5E5B;
-      border: 3px solid #000000;
+      font-family: inherit;
+      font-weight: 900;
+      font-size: 13px;
+      padding: 0 10px;
       cursor: pointer;
-      box-shadow: 2px 2px 0px #000000;
     }
 
     .btn-group {
@@ -119,6 +112,44 @@
       background-color: #FF4744;
     }
 
+    .timer-display {
+      background-color: #FFE600;
+      border: 3px solid #000000;
+      padding: 10px 4px;
+      margin-bottom: 10px;
+      text-align: center;
+      font-size: 26px;
+      font-weight: 900;
+      letter-spacing: 2px;
+    }
+
+    .timer-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 7px;
+      margin-bottom: 10px;
+    }
+
+    .timer-grid button,
+    .timer-actions button {
+      padding: 8px 3px;
+      font-size: 12px;
+      box-shadow: 3px 3px 0px #000000;
+    }
+
+    .timer-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    #timerToggleBtn {
+      background-color: #00F57A;
+    }
+
+    #timerResetBtn {
+      background-color: #A2D2FF;
+    }
+
     .footer-note {
       background-color: #A2D2FF;
       border: 2px solid #000000;
@@ -142,10 +173,30 @@
 
   <div class="control-box">
     <div class="label-row">
-      <span>TỐC ĐỘ</span>
-      <span class="badge"><span id="speedValue">120</span> PX/S</span>
+      <span>MỨC CUỘN</span>
+      <span class="badge">NGẪU NHIÊN</span>
     </div>
-    <input type="range" id="speed" min="20" max="600" step="10" value="120">
+    <select id="scrollLevel">
+      <option value="slow">CHẬM - THƯ GIÃN</option>
+      <option value="natural" selected>TỰ NHIÊN - CON NGƯỜI</option>
+      <option value="fast">NHANH - LƯỚT NHANH</option>
+    </select>
+  </div>
+
+  <div class="control-box">
+    <div class="label-row">
+      <span>ĐỒNG HỒ ĐẾM NGƯỢC</span>
+      <span class="badge">MP3</span>
+    </div>
+    <div id="timerDisplay" class="timer-display">00:10:00</div>
+    <div class="timer-grid">
+      <button id="minusMinuteBtn" type="button">-1 PHÚT</button>
+      <button id="plusMinuteBtn" type="button">+1 PHÚT</button>
+    </div>
+    <div class="timer-actions">
+      <button id="timerToggleBtn" type="button">▶ BẮT ĐẦU</button>
+      <button id="timerResetBtn" type="button">↺ ĐẶT LẠI</button>
+    </div>
   </div>
 
   <div class="btn-group">
