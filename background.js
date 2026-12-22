@@ -11,6 +11,12 @@ async function getTimerState() {
     isRunning: false
   };
 
+  if (!state.isRunning && state.remainingSeconds <= 0) {
+    state.durationSeconds = DEFAULT_TIMER_SECONDS;
+    state.remainingSeconds = DEFAULT_TIMER_SECONDS;
+    await saveTimerState(state);
+  }
+
   if (state.durationSeconds === 300 && !state.isRunning) {
     state.durationSeconds = DEFAULT_TIMER_SECONDS;
     state.remainingSeconds = DEFAULT_TIMER_SECONDS;
@@ -136,7 +142,8 @@ async function handleTimerMessage(message) {
 
   if (message.action === "RESET_TIMER") {
     await clearTimerAlarm();
-    state.remainingSeconds = state.durationSeconds;
+    state.durationSeconds = DEFAULT_TIMER_SECONDS;
+    state.remainingSeconds = DEFAULT_TIMER_SECONDS;
     state.endTime = null;
     state.isRunning = false;
     return saveTimerState(state);
